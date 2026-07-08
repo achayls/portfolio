@@ -1,0 +1,119 @@
+body {
+  background: linear-gradient(270deg,#02367b, #006CA5, #0496C7, #04bade);
+  background-size: 600% 600%;
+  animation: flow 12s ease-in-out infinite;
+  transition: background 1s ease, background-position 1s ease;
+  will-change: background-position;
+}
+  
+@keyframes flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #00aaef;
+  /* NEW: Sleek shadow on focus */
+  box-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 15px 40px;
+}
+
+/* --- NEW: Team Card Styles --- */
+
+.team-card {
+  background: #003366;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow:  0 3px 8px rgba(3, 3, 3, 3);;
+  transition: 0.3s ease;
+  width: 40%;           /* adjust width as needed */
+  
+}
+
+.team-icon {
+  width: 100px;       /* adjust size */
+  height: 100px;      /* adjust size */
+  border-radius: 50%; /* makes it circular */
+  object-fit: cover;  /* ensures the image fills the circle nicely */
+  display: block;
+  margin: 0 auto 10px auto; /* centers image and adds space below */
+}
+
+.program-grid {
+  display: flex;
+  flex-direction: row; /* stack vertically */
+  align-items: center;    /* center horizontally */
+  gap: 20px;              /* spacing between cards */
+  margin-top: 20px;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  
+}
+
+.team-icon {
+  font-size: 5rem; /* Placeholder icon size */
+  color: #00aaef;
+  margin-bottom: 20px;
+}
+
+.team-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.team-role {
+  color: #ccc;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.team-socials a {
+  color: #ccc;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  text-decoration: none;
+  transition: 0.3s ease;
+  display: inline-block; /* Added for transform */
+}
+
+.team-socials a:hover {
+  color: #00aaef;
+  transform: translateY(-3px);
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  margin: 0;
+  padding: 15px 50px;
+  background: rgba(0, 30, 60, 0.8);
+  font-size: 0.9rem;
+  width: 100%;
+  backdrop-filter: blur(8px);
+}
+
+.social-icons a {
+  color: #007BFF;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+  font-size: 1.1rem;
+}
+
+.social-icons a:hover {
+  color: #00aaef;
+}
+

@@ -1,0 +1,158 @@
+/* =========================================================
+   TABLETS
+========================================================= */
+@media (max-width: 992px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .photo-placeholder {
+        width: 300px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .marquee-item img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* =========================================================
+   PHONES
+========================================================= */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 15, .95);
+        padding: 20px 0;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .navbar {
+        width: 90%;
+        margin: auto;
+    }
+
+    #loader h1 {
+        font-size: 32px;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    #loader span {
+        font-size: 32px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .photo-placeholder {
+        width: 250px;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .marquee-track {
+        gap: 45px;
+        animation-duration: 20s;
+    }
+
+    .marquee-item img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .marquee-item span {
+        font-size: 11px;
+    }
+}
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-title h2 {
+        font-size: 34px;
+    }
+
+    .photo-placeholder {
+        width: 200px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-marquee {
+        padding: 28px 0;
+    }
+}

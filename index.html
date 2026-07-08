@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesse Achiles Sanguir | Portfolio</title>
+    <meta name="description" content="Portfolio of Jesse Achiles Sanguir, a Computer Science student at Cagayan State University building clean, responsive websites and software projects.">
+    <meta name="author" content="Jesse Achiles Sanguir">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Jesse Achiles Sanguir | Portfolio">
+    <meta property="og:description" content="Computer Science student showcasing web development and programming projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/portfolio.png">
+
+    <link rel="icon" type="image/png" href="assets/icons/logo.jpg">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+    <h1>Jesse Achiles<span>.</span></h1>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">Jesse Achiles<span>.</span></a>
+
+        <div class="menu-toggle" id="menu-toggle" role="button" aria-label="Toggle navigation menu" tabindex="0">
+            &#9776;
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero fade-in">
+
+    <div class="hero-text">
+        <p class="greeting">Hello, I'm</p>
+        <h1>Jesse Achiles Sanguir</h1>
+        <h2>Computer Science Student</h2>
+
+        <p class="description">
+            I design and develop clean, responsive websites while
+            continuously improving my programming and problem-solving
+            skills through academic and personal projects.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn primary-btn">View Projects</a>
+            <a href="#contact" class="btn secondary-btn">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="photo-placeholder">
+            <img src="assets/images/me.jpg" alt="Portrait photo of Jesse Achiles Sanguir">
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= TECH MARQUEE ================= -->
+<div class="tech-marquee" aria-hidden="true">
+
+    <div class="marquee-track">
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" loading="lazy">
+        <span>HTML</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" loading="lazy">
+        <span>CSS</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+        <span>JavaScript</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">
+        <span>Python</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy">
+        <span>Java</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" loading="lazy">
+        <span>C#</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
+        <span>C++</span>
+    </div>
+
+    <!-- Duplicate for seamless loop -->
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" loading="lazy">
+        <span>HTML</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" loading="lazy">
+        <span>CSS</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+        <span>JavaScript</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">
+        <span>Python</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy">
+        <span>Java</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" loading="lazy">
+        <span>C#</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
+        <span>C++</span>
+    </div>
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" loading="lazy">
+        <span>HTML</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" loading="lazy">
+        <span>CSS</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+        <span>JavaScript</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">
+        <span>Python</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy">
+        <span>Java</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" loading="lazy">
+        <span>C#</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
+        <span>C++</span>
+    </div>
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" loading="lazy">
+        <span>HTML</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" loading="lazy">
+        <span>CSS</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+        <span>JavaScript</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">
+        <span>Python</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy">
+        <span>Java</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" loading="lazy">
+        <span>C#</span>
+    </div>
+
+    <div class="marquee-item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
+        <span>C++</span>
+    </div>
+</div>
+
+
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about fade-in">
+
+    <div class="section-title">
+        <h2>About Me</h2>
+        <p>Get to know me</p>
+    </div>
+
+    <div class="about-container">
+
+        <div class="about-text">
+            <p>
+                I am a Bachelor of Science in Computer Science student at
+                Cagayan State University – Carig Campus. I enjoy building
+                modern websites, learning new technologies, and improving my
+                programming skills through academic and personal projects.
+            </p>
+            <p>
+                My goal is to become a software developer who creates useful,
+                user-friendly, and impactful applications.
+            </p>
+        </div>
+
+        <div class="about-cards">
+            <div class="card">
+                <h3>📍 Location</h3>
+                <p>Tuguegarao City, Cagayan</p>
+            </div>
+            <div class="card">
+                <h3>🎓 Education</h3>
+                <p>Cagayan State University</p>
+            </div>
+            <div class="card">
+                <h3>💻 Course</h3>
+                <p>BS Computer Science</p>
+            </div>
+            <div class="card">
+                <h3>🌱 Goal</h3>
+                <p>Become a Software Developer</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="skills fade-in">
+
+    <div class="section-title">
+        <h2>Skills</h2>
+        <p>Technologies and tools I use</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Frontend</h3>
+        <div class="skills-grid">
+            
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                <span>HTML</span>
+            </div>
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                <span>CSS</span>
+            </div>
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                <span>JavaScript</span>
+            </div>
+        </div>
+    </div>
+
+<div class="skills-group">
+    <h3>Programming</h3>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+            <span>Python</span>
+        </div>
+
+
+
+        <div class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#">
+            <span>C#</span>
+        </div>
+
+        <div class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+            <span>C++</span>
+        </div>
+
+    </div>
+</div>
+<div class="skills-group">
+    <h3>Tools</h3>
+
+    <div class="skills-grid">
+
+<div class="skill-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg" alt="Jupyter Notebook">
+    <span>Jupyter Notebook</span>
+</div>
+
+<div class="skill-card">
+    <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub">
+    <span>GitHub</span>
+</div>
+
+        <div class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code">
+            <span>VS Code</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="education fade-in">
+
+    <div class="section-title">
+        <h2>Education</h2>
+        <p>My academic journey</p>
+    </div>
+
+    <div class="education-card">
+        <span class="year">2024 - Present</span>
+        <h3>Cagayan State University</h3>
+        <h4>Bachelor of Science in Computer Science</h4>
+        <p>Carig Campus, Tuguegarao City, Cagayan</p>
+    </div>
+
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="projects fade-in">
+
+    <div class="section-title">
+        <h2>Projects</h2>
+        <p>Some of my recent academic and personal works</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <a href="#home" class="project-card">
+
+    <img src="assets/images/portfolio.png" alt="Screenshot of the Jesse Portfolio website">
+
+    <h3>Jesse Portfolio</h3>
+
+    <p>
+        A responsive portfolio website built with HTML, CSS, and JavaScript
+        to showcase my skills, education, and projects.
+    </p>
+
+    <div class="project-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+    </div>
+
+</a>
+
+        <a href="projects/WibDiv/Title_Page.html" class="project-card">
+    <img src="assets/images/travelbites.jpg" alt="TravelBites">
+
+    <h3>TravelBites</h3>
+
+    <p>
+        A travel and food guide website showcasing the best destinations
+        and local delicacies across the Philippines, helping travelers
+        explore places through culture and cuisine.
+    </p>
+
+    <div class="project-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+    </div>
+</a>
+
+       <a href="projects/ProbaSolve/index.html" class="project-card">
+    <img src="assets/images/probasolve.jpg" alt="ProbaSolve">
+
+    <h3>ProbaSolve</h3>
+
+    <p>
+        A web-based probability solver built with HTML, CSS,
+        and JavaScript that helps users solve and understand discrete,
+        conditional, and Bayesian probability problems.
+    </p>
+
+    <div class="project-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+    </div>
+</a>
+</div>
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact fade-in">
+
+    <div class="section-title">
+        <h2>Contact</h2>
+        <p>Let's connect and build something together.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <a href="https://github.com/achayls" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <h3>GitHub</h3>
+            <p>github.com/achayls</p>
+        </a>
+
+        <a href="https://www.linkedin.com/in/jesse-achiles-sanguir-53abbb41b/" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <h3>LinkedIn</h3>
+            <p>Jesse Achiles Sanguir</p>
+        </a>
+
+        <a href="https://www.facebook.com/jesseachiles.sanguir.1290" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <h3>Facebook</h3>
+            <p>Jesse Achiles Sanguir</p>
+        </a>
+
+    </div>
+
+</section>
+
+<button id="backToTop" title="Back to Top" aria-label="Back to top">↑</button>
+
+<footer>
+    <p>© 2026 Jesse Achiles Sanguir</p>
+    <p>Designed and developed with HTML, CSS, and JavaScript.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

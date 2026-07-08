@@ -1,0 +1,1353 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  color: #fff;
+  background-color: #63aaf0;
+  overflow-x: hidden;
+  /* background-color: #003366; */
+  background-color: #003366;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: #fff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #007BFF, #00AEEF);
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #00AEEF, #007BFF);
+}
+
+/* === VIDEO BACKGROUND === */
+#bg-video, video {
+  
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  position: relative;
+    z-index: 10000;
+    background: rgba(4, 60, 117, 0.931);
+    display: 500px;
+    justify-content: center;
+    gap: 50px;
+    padding: 12px 15px;
+    backdrop-filter: blur(6px);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 30, 60, 0.5);
+  z-index: -1;
+}
+
+/* === TITLE PAGE === */
+.title-page {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+/* Top and bottom moving image overlays */
+.title-overlay {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden; /* hide duplicates outside */
+  z-index: 5000;
+  display: flex;
+}
+
+.title-overlay.top {
+  top: 0;
+}
+
+.title-overlay.bottom {
+  bottom: 0;
+}
+
+/* Top overlay scroll right → left */
+.title-overlay.top .scroll-strip {
+  display: flex;
+  gap: 0px;
+  animation: scrollRightToLeft 154s linear infinite;
+  
+}
+
+/* Bottom overlay scroll left → right */
+.title-overlay.bottom .scroll-strip {
+  display: flex;
+  position: end;
+  gap: 0px;
+  animation: scrollLeftToRight 86s linear infinite;
+  animation-delay: -30s; /* shift starting position → adjust this value */
+}
+
+/* Add gradient + dark overlay on the scrolling images */
+.title-overlay .scroll-strip img {
+  
+  position: relative;
+  display: block;
+}
+
+/* Optional: add soft gradient fade at the top and bottom */
+.title-overlay.top .scroll-strip img {
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+          mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+.title-overlay.bottom .scroll-strip img {
+  -webkit-mask-image: linear-gradient(to top, black 70%, transparent);
+          mask-image: linear-gradient(to top, black 70%, transparent);
+}
+
+
+
+
+
+
+
+/* Fixed image size for all overlays */
+.scroll-strip img {
+  width: 270px;      
+  height: 190px;     
+  object-fit: cover; 
+}
+
+/* Smooth right → left */
+@keyframes scrollRightToLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); } /* scroll entire strip */
+}
+
+/* Smooth left → right */
+@keyframes scrollLeftToRight {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); } /* scroll entire strip back */
+}
+
+
+
+
+
+
+/* Background video — renamed to avoid region conflicts */
+#title-bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  filter: brightness(0.85); /* slightly dim for visibility */
+}
+
+/* Centered content */
+.title-page .content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 1;
+}
+
+/* Text styles */
+.title-page h1 {
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+.title-page h1 span {
+  color: #00AEEF;
+}
+.title-page p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Optional: small class if you want to target this video later */
+.title-page-water {
+  display: none; /* placeholder — not needed unless reused */
+}
+
+
+/* === HEADER & NAV (like main.html) === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #003366; /* dark sleek header */
+  padding: 0 70px;
+  position: sticky; /* sticky header */
+  top: 0;
+  width: 100%;
+  z-index: 10000;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+/* --- Left section: logo + nav --- */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+/* Logo container */
+.logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0; /* prevents shrinking */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Logo image */
+.logo img {
+  position: absolute; /* allows image to grow without affecting parent */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.5); /* increase size without changing header height */
+  object-fit: cover;
+  width: auto; 
+  height: auto;
+  max-height: none;
+  max-width: none;
+}
+
+/* Logo */
+.header-left .logo img {
+  height: 80px; /* adjust as needed */
+}
+
+/* TravelBites text inside nav */
+.header-left nav {
+  display: flex;
+  gap: 5px; /* spacing between Travel and Bites */
+  align-items: center;
+}
+
+.header-left nav span.travel {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.header-left nav span.bites {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #00AEEF;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Right section: Nav links --- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* space between links and separators */
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.header-right a {
+  color: #ddd;
+  text-decoration: none;
+  padding: 10px 0;
+  position: relative;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+/* Glow underline effect on hover */
+.header-right a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #0077b6;
+  transition: 0.3s;
+}
+
+.header-right a:hover::after {
+  width: 100%;
+}
+
+.header-right a:hover {
+  color: #fff;
+  text-shadow: 0 0 8px #0077b6;
+}
+
+/* Styling for separators (|) */
+.header-right h2 {
+  margin: 0;
+  color: #888;
+  font-size: 1.2rem;
+}
+
+
+
+
+/* space ng id sa header */
+#top{
+scroll-margin-top: 500px;
+}
+/* Give sections a top margin for sticky header */
+#spots,
+#beach,
+#food {
+  scroll-margin-top: 220px; /* adjust to your header height */
+}
+
+
+
+
+/* --- Dropdown if needed --- */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;        /* no button background */
+  border: none;            /* remove borders */
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: #ddd;             /* light gray text */
+  padding: 10px 0;
+  position: relative;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.dropbtn:hover {
+  color: #fff;
+  text-shadow: 0 0 6px #0077b6;  /* subtle glow */
+}
+
+.dropdown-content {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10001;
+  background-color: rgba(0, 30, 60, 0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  min-width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  padding: 5px;
+}
+
+.dropdown-content a {
+  color: #ddd;
+  text-decoration: none;
+  padding: 12px 20px;
+  display: block;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.dropdown-content a:hover {
+  color: #fff;
+  text-shadow: 0 0 6px #0077b6;
+  background: rgba(0, 30, 60, 0.95);
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+
+
+
+/* === HERO SECTION === */
+.hero {
+  position: relative;
+  height: 80vh;
+  /* pointer-events removed so dropdown works */
+}
+
+.hero .hero-text {
+  position: relative;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  padding: 0 20px;
+  color: black;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+
+
+
+
+
+
+
+
+/* Intro to philippines */
+.content-wrapper {
+  display:grid;
+  text-align: center;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* Text box on the left */
+.main-page-box {
+  width: 500px; /* explicit width */
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #00b4d8;
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: #e0f7ff;
+  text-align: left;
+}
+
+
+
+/* Adjust font inside the box */
+.main-page-box {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= HERO SECTIONS ================= */
+/* eto yung videoss sa mga region */
+.hero {
+  position: relative;
+  height:545px;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.hero .hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 3;
+  padding: 0 20px;
+}
+
+.hero h2 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+}
+
+/* ================= INFO / CATEGORY HERO ================= */
+.info,
+.category-hero {
+  padding: 60px 10%;
+  text-align: center;
+  color: #fff;
+}
+.info h3{
+  border: 2px solid white;
+  padding: 10px;
+  border-radius: 20px;
+  background-color: #0077b6;
+  border-style:hidden;
+  box-shadow:  0 3px 8px rgba(3, 3, 3, 3);;
+  
+}
+.info {
+  background: linear-gradient(270deg,#02367b, #006CA5, #0496C7, #04bade);
+  background-size: 600% 600%;
+  animation: flow 12s ease-in-out infinite;
+  transition: background 1s ease, background-position 1s ease;
+  will-change: background-position;
+}
+  
+@keyframes flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.region {
+  transition: fill 0.5s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.category-hero {
+  background: linear-gradient(135deg, #4aa3df 0%, #6fc0f3 100%);
+}
+
+.info h3,
+.category-list h3 {
+    
+  margin-bottom: 30px;
+}
+
+.info h2{
+  margin-top: -105px;
+}
+
+/* ================= DESTINATIONS / CARDS GRID ================= */
+.destinations,
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* ================= CARDS ================= */
+.card {
+  width: 300px;
+  height: 400px;
+  perspective: 1000px;
+  position: relative;
+  border-radius: 20px;
+}
+
+.card .front,
+.card .back {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.6s ease-in-out;
+  overflow: hidden;
+}
+
+.card .front {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  position: relative;
+}
+
+.card .front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.card .front-title {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.65);
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.card .back {
+  background: linear-gradient(145deg, #004080 0%, #007acc 100%);
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+.card .back h4 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.card .back p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Flip on hover */
+.card:hover .front {
+  transform: rotateY(180deg);
+}
+
+.card:hover .back {
+  transform: rotateY(0deg);
+}
+
+/* Responsive tweak if needed */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+  }
+}
+
+
+/* ================= MULTIPLE IMAGES SUPPORT ================= */
+.image-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 2px;
+}
+
+/* ================= CARD TEXT ================= */
+.card h4 {
+  margin: 15px 0 5px;
+  color: #fff;
+}
+
+.card p {
+  padding: 0 15px 20px;
+  font-size: 0.95rem;
+  color: #e6faff;
+  opacity: 0.9;
+}
+
+/* ================= CARDS 4-PER-ROW LAYOUT ================= */
+.cards {
+  display: grid;             /* switch from flex to grid */
+  grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+  gap: 30px;                 /* spacing between cards */
+  justify-items: center;     /* center cards in each grid cell */
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row on medium screens */
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row on small screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr; /* 1 card per row on very small screens */
+  }
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .cards,
+  .destinations {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .card {
+    width: 90%;
+  }
+  .info,
+  .category-hero {
+    padding: 40px 5%;
+  }
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cards,
+  .destinations {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+/* Add this to your travelbites.css */
+
+/* Front image container */
+.card .front .image-frame {
+  width: 100%;
+  height: 100%; /* full front height */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Stack all images on top of each other */
+.card .front .image-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: slideImages 9s ease-in-out infinite;
+}
+
+/* Each image starts its animation at a different delay */
+.card .front .image-frame img:nth-child(1) { animation-delay: 0s; }
+.card .front .image-frame img:nth-child(2) { animation-delay: 3s; }
+.card .front .image-frame img:nth-child(3) { animation-delay: 6s; }
+
+/* Smooth crossfade keyframes */
+@keyframes slideImages {
+  0% { opacity: 0; }
+  5% { opacity: 1; }       /* fade in */
+  30% { opacity: 1; }      /* stay visible */
+  35% { opacity: 0; }      /* fade out */
+  100% { opacity: 0; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Layout wrapper --- */
+.content-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px; /* normal positive gap */
+  padding: 40px;
+  background: #001a33;
+  color: #fff;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.main-page-box {
+  flex: 0 0 35%; /* takes ~35% of container width */
+  max-width: 500px; /* optional cap */
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #00b4d8;
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: #e0f7ff;
+  text-align: left;
+}
+
+.map-container {
+  flex: 1; /* takes remaining space */
+  margin-left: 0; /* remove negative margin */
+  display: flex;
+  justify-content: center; /* center the map */
+  align-items: center;
+}
+
+
+.main-page-box h2 {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- SVG map slightly to the left --- */
+
+
+.map-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  overflow: visible;
+}
+
+
+
+
+/* === INFO ICON === */
+.map-info-icon {
+  position: absolute;
+  left: 50%;             /* moves to the center of wrapper */
+  transform: translateX(-50%);  /* perfectly centers it */
+  top: 50%;              /* vertically between text and map */
+  font-size: 22px;
+  background: #0077b6;
+  color: white;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  line-height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.3s;
+}
+
+.map-info-icon:hover {
+  background: #3b8fe3;
+}
+
+/* === TOOLTIP === */
+.map-tooltip {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 45px);
+  transform: translateX(-50%);
+  width: 220px;
+  background: #3b8fe3;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  font-size: 14px;
+  z-index: 19;
+}
+
+.map-info-icon:hover + .map-tooltip,
+.map-info-icon:focus + .map-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+
+
+
+
+
+/* === AUDIO CONTROL === */
+#music {
+  position: absolute;      /* lets you place it anywhere */
+  top: 50px;               /* adjust vertical position */
+  left: 250px;             /* adjust horizontal position */
+  width: 500px;            /* optional width */
+  height: 36px;            /* optional height */
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  z-index: 20;             /* above other content */
+}
+
+/* Optional: modern browser styling */
+#music::-webkit-media-controls-panel {
+  background-color: #0077b6;
+  border-radius: 12px;
+}
+
+#music::-webkit-media-controls-play-button {
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.audio-wrapper {
+  position: absolute; /* so you can place it anywhere */
+  top: 950px;         /* adjust vertical */
+  left: 50%;          /* center horizontally */
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+}
+
+.audio-wrapper .music-title {
+  font-size: 18px;
+  margin-bottom: 5px; /* space between title and player */
+  color: #fff;        /* or whatever color you want */
+}
+
+#audio {
+  width: 250px;       /* adjust player width */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Hover effect: elevate and glow 
+.region:hover {
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-8px); /* only elevate, no scaling 
+  background: rgba(0, 123, 255, 0.95);
+}
+
+/* Show tooltip only when hovering the specific region 
+.region .tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  transform: translate(10px, -10px); /* optional offset 
+}
+
+.region:hover .tooltip {
+  opacity: 1;
+}
+*/
+
+.cards-container h2 {
+  margin-bottom: 60px;   /* space below region title */
+  margin-top: 60px;      /* optional: bigger space above title */
+}
+
+.cards-container > div {
+  margin-bottom: 60px;   /* space beneath each region section */
+}
+
+
+
+
+/* ---------------------- BASE REGION STYLE ---------------------- */
+.region {
+  opacity: 1; /* fully visible by default */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+/* Base fill from --region-color */
+.region path {
+  fill: var(--region-color);
+  transition: fill 0.3s, opacity 0.3s;
+}
+
+/* ---------------------- HOVER EFFECT ---------------------- */
+.region:hover {
+  opacity: 1; /* keep fully visible */
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-8px);
+}
+
+/* ---------------------- DIM OTHER REGIONS ONLY WHEN A REGION IS HOVERED ---------------------- */
+/* Using :has() to check if any region inside SVG is hovered */
+svg:has(.region:hover) .region:not(:hover) {
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+/* ---------------------- TOOLTIP ---------------------- */
+.region .tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  font-size: 0.85rem;
+  font-weight: bold;
+  fill: black;
+}
+
+
+
+/* ---------------------- POPUP ---------------------- */
+.region .popup {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px);
+  z-index: 999990;
+  position: sticky;
+  
+}
+
+
+
+
+
+.region:hover .popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  z-index: 99999999;
+}
+
+
+
+
+
+
+
+/* ---------------------- PRETTY SEA-WAVY POPUP ---------------------- */
+.popup-content {
+  position: relative;
+  display: inline-block;            
+  background: #0b1f5a;  /* solid dark blue background */
+  color: #e6faff;
+  padding: 16px 20px;
+  font-size: 14px;           
+  line-height: 1.6;
+
+  width: 400px;
+  max-width: 100%;
+  max-height: auto;
+  overflow-y: auto;         
+  border-radius: 22px;
+  box-sizing: border-box;
+  z-index: 9999;
+  
+  
+  /* REMOVE shimmer and animation */
+   /* solid color */
+   
+}
+
+
+
+
+
+/* Wavy border using SVG filter */
+.popup-content::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 22px;
+  border: 3px solid #fff;
+  pointer-events: none;
+  max-width: 100%;
+  filter: url(#waveBorder);
+  z-index: 99999999;
+  
+}
+
+/* Make text/content appear above pseudo-element */
+
+
+/* ---------------------- WRAPPER TO ALIGN IMAGE AND TEXT ---------------------- */
+.popup-content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Image beside popup text */
+.popup-content-wrapper img {
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+  transform: scale(0);
+  transition: transform 0.4s ease;
+  flex-shrink: 0;
+}
+
+/* Show image on hover */
+.region:hover .popup .popup-content-wrapper img {
+  transform: scale(1);
+}
+
+/* Text styles */
+.popup-content h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #e6faff;
+  font-weight: 500;
+}
+
+
+/* Scrollbar styling */
+
+
+/* Floating and subtle tilting like on soft waves */
+
+
+/* Shimmering background that moves diagonally like water reflections */
+
+
+/* Apply the animations */
+.popup-content {
+  
+  background-color: #3b82f6;
+  
+}
+
+
+
+
+
+
+
+
+
+
+/* Cagayan Valley */
+.PH02-popup .popup-content { background: #3b82f6; }
+
+/* Davao */
+.PH11-popup .popup-content { background: #2563eb; }
+
+/* Caraga */
+.PH13-popup .popup-content { background: #10b981; }
+
+/* Northern Mindanao */
+.PH10-popup .popup-content { background: #06b6d4; }
+
+/* ARMM */
+.PH14-popup .popup-content { background: #ef4444; }
+
+/* Zamboanga Peninsula */
+.PH09-popup .popup-content { background: #8b5cf6; }
+
+/* Mimaropa */
+.PH41-popup .popup-content { background: #14b8a6; }
+
+/* Calabarzon */
+.PH40-popup .popup-content { background: #ec4899; }
+
+/* Eastern Visayas */
+.PH08-popup .popup-content { background: #6366f1; }
+
+/* Bicol */
+.PH05-popup .popup-content { background: #f97316; }
+
+/* Central Luzon */
+.PH03-popup .popup-content { background: #84cc16; }
+
+/* NCR */
+.PH00-popup .popup-content { background: #a855f7; }
+
+/* CAR */
+.PH15-popup .popup-content { background: #0ea5e9; }
+
+/* Ilocos */
+.PH01-popup .popup-content { background: #22c55e; }
+
+/* Central Visayas */
+.PH07-popup .popup-content { background: #eab308; }
+
+/* Western Visayas */
+.PH06-popup .popup-content { background: #fb7185; }
+
+/* Soccsksargen */
+.PH12-popup .popup-content { background: #f59e0b; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#PH11 { fill: #2563eb; } /* Davao */
+#PH13 { fill: #10b981; } /* Caraga */
+#PH10 { fill: #06b6d4 ; } /* Northern Mindanao */
+#PH14 { fill: #ef4444; } /* ARMM */
+#PH09 { fill: #8b5cf6; } /* Zamboanga Peninsula */
+#PH41 { fill: #14b8a6; } /* Mimaropa */
+#PH40 { fill: #ec4899; } /* Calabarzon */
+#PH08 { fill: #6366f1; } /* Eastern Visayas */
+#PH05 { fill: #f97316; } /* Bicol */
+#PH03 { fill: #84cc16; } /* Central Luzon */
+#PH02 { fill: #3b82f6; } /* Cagayan Valley */
+#PH00 { fill: #a855f7; } /* NCR */
+#PH15 { fill: #0ea5e9; } /* CAR */
+#PH01 { fill: #22c55e; } /* Ilocos */
+#PH07 { fill: #eab308; } /* Central Visayas */
+#PH06 { fill: #fb7185; } /* Western Visayas */
+#PH12 { fill: #f59e0b  ; } /* Soccsksargen */
+
+#label_points circle:hover {
+  fill: #1e3a8a;
+  r: 8;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  margin: 0;
+  padding: 15px 50px;
+  background: rgba(0, 30, 60, 0.8);
+  font-size: 0.9rem;
+  width: 100%;
+  backdrop-filter: blur(8px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

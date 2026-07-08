@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ProbaSolve</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">PS</div>
+    <div>
+      <div class="title">Discrete Probability Problem Solver</div>
+      <div class="subtitle">Discrete / Conditional / Bayesian Probability</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="tab-btn" data-target="home">Home</button>
+    <button class="tab-btn" data-target="lesson1">Discrete </button> 
+    <button class="tab-btn" data-target="lesson2">Conditional </button> 
+    <button class="tab-btn" data-target="lesson3">Bayesian </button>
+    
+    <button id="themeToggle" class="icon-btn" title="Toggle theme">☀️</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- HOME -->
+  <section id="home" class="panel card active">
+  <h2>Discrete Probabilities</h2>
+  <div class="cards">
+
+    <!-- Discrete Probability Card -->
+    <div class="info-card clickable" data-target="lesson1">
+      <h3>Discrete Probability</h3>
+      <img src="assets/discrete.png" alt="Discrete Probability Formula">
+      <p class="muted small">
+        Compute probabilities for discrete events using n(E)/n(S), complements, and unions.
+      </p>
+    </div>
+
+    <!-- Conditional Probability Card -->
+    <div class="info-card clickable" data-target="lesson2">
+      <h3>Conditional Probability</h3>
+      <img src="assets/conditional.png" alt="Conditional Probability Formula">
+      <p class="muted small">
+        Calculate conditional probabilities P(E|F) using intersections and independence rules.
+      </p>
+    </div>
+
+    <!-- Bayesian Probability Card -->
+    <div class="info-card clickable" data-target="lesson3">
+      <h3>Bayesian Probability</h3>
+      <img src="assets/bayesian.png" alt="Bayesian Probability Formula">
+      <p class="muted small">
+        Apply Bayes' theorem and the law of total probability to update probabilities based on evidence.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="lesson1" class="panel card">
+  <h2>Discrete Probability</h2>
+  
+
+  <div class="grid" style="margin-top:12px;">
+    <div class="info-card">
+      <h3>How to use</h3>
+      <p class="muted small">
+        Enter the required inputs below to compute the probability. <br>
+        n(E) — number of favourable outcomes.<br>
+        n(S) — total number of possible outcomes in the sample space.<br>
+        Click Compute to get P(E) and its complement using the formulas.
+      </p>
+    </div>
+  </div>
+
+  <h4>Formula:</h4>
+  <div class="lesson-formula">
+  <img src="assets/discrete.png" alt="Discrete Probability Formula">
+</div>
+
+
+  <div class="grid">
+    <div><label>n(E)</label><input id="l1_nE" /></div>
+    <div><label>n(S)</label><input id="l1_nS" /></div>
+  </div>
+
+  <div class="row actions">
+  <button id="l1_compute" class="btn primary">Compute</button>
+  <button id="l1_clear" class="btn">Clear</button>
+  <button id="l1_generate" class="btn">Generate Problem</button>
+</div>
+
+
+  <div id="l1_result" class="resultCard small">
+    <div><strong>Result:</strong> <span id="l1_out_value">—</span></div>
+    <div><strong>Steps:</strong>
+      <ol id="l1_out_steps"></ol>
+    </div>
+  </div>
+</section>
+
+
+<section id="lesson2" class="panel card">
+  <h2>Conditional Probability</h2>
+  
+
+  <div class="grid" style="margin-top:12px;">
+    <div class="info-card">
+      <h3>How to use</h3>
+      <p class="muted small">
+        Enter the probabilities below to compute P(E|F) using Bayes' theorem.<br>
+        You can enter decimals (0.25), fractions (1/4), or percentages (25%).<br>
+        Click Compute to see the result and step-by-step solution. <br> <br>
+        
+       <ol>Additional Formula: <br> • P (E ∩ F) = P( E )* P ( F) <br>
+                                    
+          </ol>
+
+      </p>
+    </div>
+  </div>
+
+  <h4>Formula:</h4>
+  <div class="lesson-formula">
+  <img src="assets/conditional.png" alt="Conditional Probability Formula">
+</div>
+
+
+  <div class="grid">
+  <div><label>P(E)</label><input id="l2_input1" /></div>
+  <div><label>P(F)</label><input id="l2_input2" /></div>
+  <div><label>P(E ∩ F)</label><input id="l2_input3" /></div>
+</div>
+
+
+  <div class="row actions">
+  <button id="l2_compute" class="btn primary">Compute</button>
+  <button id="l2_clear" class="btn">Clear</button>
+  <button id="l2_generate" class="btn">Generate Problem</button>
+</div>
+
+
+  <div id="l2_result" class="resultCard small">
+    <div><strong>Result:</strong> <span id="l2_out_value">—</span></div>
+          
+
+    <div><strong>Steps:</strong>
+      <ol id="l2_out_steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="lesson3" class="panel card">
+  <h2>Bayesian Probability</h2>
+
+  <div class="grid" style="margin-top:12px;">
+    <div class="info-card">
+      <h3>How to use</h3>
+      <p class="muted small">
+        Enter the required inputs below to compute P(F|E) using Bayes' theorem.<br>
+        You can enter decimals (0.25), fractions (1/4), or percentages (25%).<br>
+        Click Compute to see the result and step-by-step solution.
+      </p>
+    </div>
+  </div>
+
+  <h4>Formula:</h4>
+  <div class="lesson-formula">
+    <img src="assets/bayesian.png" alt="Bayesian Probability Formula">
+  </div>
+
+  <div class="grid">
+    <div><label>P(F)</label><input id="l3_input1" /></div>
+    <div><label>P(E|F)</label><input id="l3_input2" /></div>
+    <div><label>P(E|F')</label><input id="l3_input3" /></div>
+  </div>
+
+  <div class="row actions">
+    <button id="l3_compute" class="btn primary">Compute</button>
+    <button id="l3_clear" class="btn">Clear</button>
+    <button id="l3_generate" class="btn">Generate Problem</button>
+  </div>
+
+  <!-- Result card -->
+  <div id="l3_results" class="resultCard small" style="margin-top:10px;">
+    <div><strong>Result:</strong> <span id="l3_out_value">—</span></div>
+    <div><strong>Steps:</strong>
+      <ol id="l3_out_steps"></ol>
+    </div>
+  </div>
+</section>
+
+
+
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
